@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Week 5 Ethical Hacking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "apiKey",
+      "value": "test-api-key-123"
+    },
+    {
+      "key": "csrfToken",
+      "value": "PASTE_TOKEN_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "SQLi Lab Normal",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lab/vulnerable-products?id=1"
+      }
+    },
+    {
+      "name": "SQLi Lab Injection OR 1=1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lab/vulnerable-products?id=1%20OR%201=1"
+      }
+    },
+    {
+      "name": "Fixed Products Valid ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/products?id=1"
+      }
+    },
+    {
+      "name": "Fixed Products Blocks Injection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/products?id=1%20OR%201=1"
+      }
+    },
+    {
+      "name": "Get CSRF Token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf-token"
+      }
+    },
+    {
+      "name": "CSRF Vulnerable Lab Update Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"changed@example.com\"}"
+        },
+        "url": "{{baseUrl}}/lab/no-csrf-profile-email"
+      }
+    },
+    {
+      "name": "CSRF Secure Update Email With Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "csrf-token",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"changed@example.com\"}"
+        },
+        "url": "{{baseUrl}}/api/profile/email"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "week5-ethical-hacking-task",
+  "version": "1.0.0",
+  "description": "Week 5 Ethical Hacking, SQL Injection Testing and CSRF Protection lab for cybersecurity internship task.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test:syntax": "node --check src/server.js && node --check src/routes/products.js && node --check src/routes/profile.js && node --check src/middleware/csrfProtection.js"
+  },
+  "keywords": [
+    "cybersecurity",
+    "ethical-hacking",
+    "sql-injection",
+    "csrf",
+    "express"
+  ],
+  "author": "Cybersecurity Intern",
+  "license": "MIT",
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CSRF Lab Demo</title>
+</head>
+<body>
+  <h1>CSRF Lab Demo</h1>
+  <p>This page is for local authorized testing only.</p>
+  <p>It submits to the intentionally vulnerable lab endpoint that has no CSRF protection.</p>
+
+  <form action="/lab/no-csrf-profile-email" method="POST">
+    <input type="email" name="email" value="attacker-demo@example.com" />
+    <button type="submit">Submit vulnerable request</button>
+  </form>
+
+  <p>The secure endpoint is <code>/api/profile/email</code>. It requires API key + CSRF token.</p>
+</body>
+</html>
